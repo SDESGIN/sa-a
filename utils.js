@@ -1,0 +1,4 @@
+export function makeCode(){return Array.from(crypto.getRandomValues(new Uint8Array(16)), x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()}
+export function parseCode(input){let v=String(input??'').trim();if(v.includes('#'))v=v.slice(v.lastIndexOf('#')+1);if(v.startsWith('room='))v=v.slice(5);v=v.toUpperCase();return /^[0-9A-F]{32}$/.test(v)?v:null}
+export function mediaError(e){return ({NotAllowedError:'Permissão recusada ou captura cancelada.',NotFoundError:'Dispositivo não encontrado.',NotReadableError:'Dispositivo ocupado ou indisponível.',OverconstrainedError:'Dispositivo incompatível com a captura.',AbortError:'Captura interrompida.'})[e?.name]||e?.message||'Não foi possível ativar a mídia.'}
+export function validMessage(v){return typeof v==='string'&&v.trim().length>0?v.trim().slice(0,500):null}
